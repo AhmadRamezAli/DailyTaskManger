@@ -1,0 +1,29 @@
+version: '3.9'
+
+services:
+  webapi:
+    build:
+      context: .
+      dockerfile: WebAPI/Dockerfile
+    container_name: elkoodtask-api
+    ports:
+      - "5000:8080"
+      - "5001:8081"
+    depends_on:
+      - db
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=db;Database=ElkoodTask;User=sa;Password=123qwe!@#;TrustServerCertificate=True;
+
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: elkoodtask-db
+    ports:
+      - "1433:1433"
+    environment:
+      SA_PASSWORD: "123qwe!@#"
+      ACCEPT_EULA: "Y"
+    volumes:
+      - mssql_data:/var/opt/mssql
+
+volumes:
+  mssql_data:
